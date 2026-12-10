@@ -15,6 +15,6 @@ jobs:
             echo "Expected $3; got $out"
             [ "$out" = "$3" ] || exit 1
           }
-          check Alex 08312345657 PASS
+          check Alex 0831234567 PASS
           check Alex 08312345678 FAIL
           check abdefghijklmnop 1 FAIL
