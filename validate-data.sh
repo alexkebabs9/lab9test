@@ -1,4 +1,4 @@
-nam ="$1"; mobile="$2"
+name="$1"; mobile="$2"
 
 if [ "${name}" -gt 15 ]
    [ "${mobile}" -gt 10 ]; then
