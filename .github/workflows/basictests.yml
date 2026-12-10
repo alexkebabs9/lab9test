@@ -1,0 +1,20 @@
+name: Basic Tests
+on:
+  push:
+       branches: [main, test]
+jobs:
+  lab9-basic-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout"v4
+      - uses: chmod + validate-data.sh
+      - name: Verify output
+        run:
+          check() {
+            out=$(bash validate-data.sh "$1" "$2")
+            echo "Expected $3; got $out"
+            [ "$out" = "$3" ] exit 1
+          }
+          check Alex 08312345657 PASS
+          check Alex 08312345678 FAIL
+          check abdefghijklmnop 1 FAIL
