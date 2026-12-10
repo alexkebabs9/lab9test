@@ -9,11 +9,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: chmod +x validate-data.sh
       - name: Verify output
-        run: \|
+        run: |
           check() {
             out=$(bash validate-data.sh "$1" "$2")
             echo "Expected $3; got $out"
-            [ "$out" = "$3" ] \|\| exit 1
+            [ "$out" = "$3" ] || exit 1
           }
           check Alex 08312345657 PASS
           check Alex 08312345678 FAIL
